@@ -241,12 +241,8 @@ def windturbine_smooth(turbine, params=None):
     sigma = params.get("sigma", 2.29)
 
     def kernel(v_0):
-        # all velocities in m/s
-        return (
-            1.0
-            / np.sqrt(2 * np.pi * sigma * sigma)
-            * np.exp(-(v_0 - Delta_v) * (v_0 - Delta_v) / (2 * sigma * sigma))
-        )
+        """TODO: Implement this function"""
+        return np.exp(-0.5 * ((v_0 - Delta_v) / sigma) ** 2) / (sigma * np.sqrt(2 * np.pi))
 
     def smooth(velocities, power):
         # interpolate kernel and power curve to the same, regular velocity grid
